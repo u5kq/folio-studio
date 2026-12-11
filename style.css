@@ -390,3 +390,67 @@ footer>span:nth-child(3){grid-column:2;grid-row:1/3;align-self:center}
  .ve-timeline-tools{gap:7px}
  .ve-timeline-tools input{width:58px}
 }
+
+/* folio.STUDIO — professional editing desk */
+.editor.video-mode{height:calc(100dvh - 76px);background:#202622;color:#e8ece6}
+.editor.video-mode .editor-topbar{height:54px;min-height:54px;background:#252d28;border-color:#39423b;color:#eef1eb}
+.editor.video-mode .back-btn,.editor.video-mode .editor-actions button{background:#303a33;border-color:#465148;color:#e5eae2}
+.editor.video-mode .editor-project input{color:#eef1eb}
+.editor.video-mode .editor-dot{background:#a9c39f;box-shadow:0 0 0 3px #a9c39f22}
+.editor.video-mode .editor-kind{color:#a8b2a7}
+.editor.video-mode .editor-actions .primary{background:#a9bba6;border-color:#a9bba6;color:#202722;font-weight:700}
+.editor.video-mode .layout{background:#202622;padding:12px 14px 14px;gap:10px;overflow:auto}
+.editor.video-mode .stage{background:transparent}
+.editor.video-mode .paper{background:transparent}
+.editor.video-mode .video-workspace{color:#e7ebe5;gap:10px}
+.editor.video-mode .ve-panel{background:#2a332d;border-color:#414b42;color:#e8ece6;border-radius:5px;box-shadow:0 5px 18px #00000012}
+.editor.video-mode .ve-panel-title{border-color:#414b42}
+.editor.video-mode .ve-panel-title b,.editor.video-mode .ve-inspector-file{color:#edf1eb}
+.editor.video-mode .ve-panel-title>div>span,.editor.video-mode .ve-panel-title>span:first-child{color:#9ba99a}
+.editor.video-mode .ve-heading h2{color:#f1f3ed}
+.editor.video-mode .ve-heading p,.editor.video-mode .ve-workspace-footer>span{color:#a5afa3}
+.editor.video-mode .ve-kicker{color:#a4b59f}
+.editor.video-mode .ve-mark{background:#a9bba6;color:#202722}
+.editor.video-mode .ve-mark-button,.editor.video-mode .ve-number-wrap input,.editor.video-mode .ve-field select{background:#222a25;border-color:#48544a;color:#e8ece6}
+.editor.video-mode .ve-field>span,.editor.video-mode .ve-inspector-section-title{color:#c1cbbd}
+.editor.video-mode .ve-inspector-divider,.editor.video-mode .ve-timeline-head{border-color:#414b42}
+.editor.video-mode .ve-inspector-divider{background:#414b42}
+.editor.video-mode .ve-mark-button{color:#c1d0bc}
+.editor.video-mode .ve-reset-trim{background:#37433a;color:#c5d1c0}
+.editor.video-mode .ve-timeline-title>b{color:#e9eee7}
+.editor.video-mode .ve-timeline-title>small{background:#3a473c;color:#c0cbbd}
+.editor.video-mode .ve-timeline-viewport{background:#252d28}
+.editor.video-mode .ve-ruler{border-color:#465148;color:#aab4a7}
+.editor.video-mode .ve-track-label{border-color:#465148}
+.editor.video-mode .ve-track-label b{color:#bdcdb8}
+.editor.video-mode .ve-track-label small,.editor.video-mode .ve-timeline-foot{color:#a3ada0}
+.editor.video-mode .ve-track-body{background:repeating-linear-gradient(90deg,#252e28 0,#252e28 calc(16.666% - 1px),#39443b calc(16.666% - 1px),#39443b 16.666%);border-color:#4a554b}
+.editor.video-mode .ve-track-empty{color:#9aa697}
+.editor.video-mode .ve-video-clip{background:#465d49;border-color:#82977d}
+.editor.video-mode .ve-video-clip>span{color:#f1f5ed}
+.editor.video-mode .ve-selected-range{background:#a9c39f45;border-color:#c2d4bb}
+.editor.video-mode .ve-trim-handle{background:#edf2e9;border-color:#a9c39f}
+.editor.video-mode .ve-audio-clip{background:#39483d;border-color:#596e5b;color:#c0d0bc}
+.editor.video-mode .ve-transport-buttons button{background:#333e36;border-color:#4a564c;color:#dfe7dc}
+.editor.video-mode .ve-transport-buttons .transport-play{background:#a9bba6;color:#202722}
+.editor.video-mode .ve-timecode strong{color:#c6d6c0}
+.editor.video-mode .ve-timecode,.editor.video-mode .ve-seek-row{color:#a8b2a6}
+.editor.video-mode .ve-workspace-footer button{background:#a9bba6;color:#202722}
+.editor.video-mode .ve-workspace-footer button span{color:#536650}
+.editor.video-mode .ve-range-duration b,.editor.video-mode .ve-timeline-tools> b{color:#c7d4c2}
+.editor.video-mode .ve-timeline-tools{color:#aab4a7}
+.editor.video-mode input[type=range]{accent-color:#a9bba6}
+.editor.video-mode .ve-media-empty b{color:#edf1eb}
+.editor.video-mode .ve-media-empty small,.editor.video-mode .ve-media-copy small{color:#aab4a7}
+.editor.video-mode .ve-media-add{background:#333e36;border-color:#4b584c;color:#d4e0cf}
+.editor.video-mode .ve-media-bottom{border-color:#414b42;color:#9eaa9c}
+.editor.video-mode .ve-media-type{background:#3b493d;color:#c6d5c1}
+.editor.video-mode .ve-preview{box-shadow:inset 0 0 0 1px #414b42}
+@media(max-width:700px){
+ .editor.video-mode{height:calc(100dvh - 62px)}
+ .editor.video-mode .editor-topbar{height:auto;min-height:54px;padding:7px 9px;gap:6px}
+ .editor.video-mode .editor-actions{gap:4px}
+ .editor.video-mode .editor-actions button{padding:7px 8px;font-size:9px}
+ .editor.video-mode .editor-project input{font-size:9px}
+ .editor.video-mode .layout{padding:8px}
+}
