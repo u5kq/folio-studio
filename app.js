@@ -106,7 +106,7 @@
  const duration = () => video && Number.isFinite(video.duration) ? video.duration : 0;
  const trimStart = () => Math.max(0, Number($('from').value) || 0);
  const trimEnd = () => duration() ? Math.min(duration(), Number($('to').value) || duration()) : 0;
- const setEnabled = on => ['play','seek','from','to','volume','speed','videoExportNow','goStart','goEnd','frameBack','frameForward','markIn','markOut','resetTrim'].forEach(id => { $(id).disabled = !on; });
+ const setEnabled = on => ['play','seek','from','to','volume','speed','videoExportNow','goStart','goEnd','frameBack','frameForward','markIn','markOut','resetTrim','loopToggle'].forEach(id => { $(id).disabled = !on; });
 
  function applyZoom(){
   const viewport = $('timelineViewport');
