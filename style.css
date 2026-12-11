@@ -470,3 +470,8 @@ footer>span:nth-child(3){grid-column:2;grid-row:1/3;align-self:center}
  .ve-shortcuts{gap:6px 9px;padding:8px 9px}
  .ve-shortcuts span{font-size:6px}
 }
+
+/* Frame capture and audio monitor controls */
+.editor.video-mode #captureFrame{font-size:13px}
+.editor.video-mode #muteToggle{width:100%;margin-top:2px}
+.editor.video-mode #muteToggle.is-active{background:#536a51;border-color:#91a78c;color:#fff}
