@@ -40,6 +40,7 @@
       <button id="frameForward" disabled title="1フレーム進む">▸</button>
       <button id="goEnd" disabled title="OUT位置へ">▶|</button>
       <button id="loopToggle" class="ve-loop-toggle" type="button" aria-pressed="false" title="IN〜OUTをループ再生">↻</button>
+      <button id="captureFrame" class="ve-loop-toggle" type="button" disabled title="現在のフレームをPNG保存">▣</button>
      </div>
      <div class="ve-timecode"><strong id="currentTime">00:00</strong><span>/</span><span id="totalTime">00:00</span></div>
     </div>
@@ -63,6 +64,7 @@
      <div class="ve-inspector-section-title">再生・音声</div>
      <label class="ve-field"><span>再生速度</span><select id="speed" disabled><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label>
      <label class="ve-field ve-volume-field"><span>音量 <b id="volumeLabel">100%</b></span><input id="volume" type="range" min="0" max="1" step="0.05" value="1" disabled></label>
+     <button id="muteToggle" class="ve-mark-button" type="button" disabled aria-pressed="false">音声をミュート</button>
     </div>
    </aside>
 
@@ -106,7 +108,7 @@
  const duration = () => video && Number.isFinite(video.duration) ? video.duration : 0;
  const trimStart = () => Math.max(0, Number($('from').value) || 0);
  const trimEnd = () => duration() ? Math.min(duration(), Number($('to').value) || duration()) : 0;
- const setEnabled = on => ['play','seek','from','to','volume','speed','videoExportNow','goStart','goEnd','frameBack','frameForward','markIn','markOut','resetTrim','loopToggle'].forEach(id => { $(id).disabled = !on; });
+ const setEnabled = on => ['play','seek','from','to','volume','speed','videoExportNow','goStart','goEnd','frameBack','frameForward','markIn','markOut','resetTrim','loopToggle','captureFrame','muteToggle'].forEach(id => { $(id).disabled = !on; });
 
  function applyZoom(){
   const viewport = $('timelineViewport');
@@ -227,6 +229,22 @@
   if(video){ video.volume = Number(e.target.value); $('volumeLabel').textContent = Math.round(video.volume*100) + '%'; }
  };
  $('speed').onchange = e => { if(video) video.playbackRate = Number(e.target.value); };
+ $('muteToggle').onclick = () => {
+  if(!video) return;
+  video.muted = !video.muted;
+  $('muteToggle').textContent = video.muted ? '音声ミュートを解除' : '音声をミュート';
+  $('muteToggle').classList.toggle('is-active', video.muted);
+  $('muteToggle').setAttribute('aria-pressed', String(video.muted));
+  say(video.muted ? 'プレビュー音声をミュートしました' : 'プレビュー音声を有効にしました');
+ };
+ $('captureFrame').onclick = () => {
+  if(!video || !video.videoWidth) return say('動画を読み込んでください');
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob => { if(blob) download(blob, ($('name').value || 'folio-frame') + '-' + fmt(video.currentTime).replace(/:/g,'-') + '.png'); else say('このフレームを保存できませんでした'); }, 'image/png');
+ };
+
  $('from').onchange = () => {
   if(!video) return;
   const a = Math.max(0, Math.min(duration(), Number($('from').value) || 0));
@@ -329,6 +347,8 @@
    e.preventDefault();
    const step=e.shiftKey?1:1/fps;
    video.currentTime=Math.max(trimStart(),Math.min(trimEnd(),video.currentTime+(e.key==='ArrowRight'?step:-step)));
+  } else if(e.key.toLowerCase() === 'm'){
+   e.preventDefault(); $('muteToggle').click();
   } else if(e.key === 'Home'){
    e.preventDefault(); video.currentTime=trimStart();
   } else if(e.key === 'End'){
