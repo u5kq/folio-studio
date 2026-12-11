@@ -185,7 +185,6 @@
   $('speed').value = '1';
   $('exportProgress').classList.add('hidden');
   renderMedia(file);
-  clip.load();
   clip.onloadedmetadata = () => {
    const d = duration();
    if(!d) return say('動画の長さを取得できませんでした');
@@ -194,6 +193,7 @@
    $('seek').min = 0;
    $('seek').max = d;
    $('seek').value = 0;
+   clip.currentTime = 0;
    $('totalTime').textContent = fmt(d);
    $('clipDuration').textContent = fmt(d);
    $('viewerResolution').textContent = clip.videoWidth + ' × ' + clip.videoHeight;
@@ -205,6 +205,7 @@
    say('動画を読み込みました');
   };
   clip.onerror = () => say('この動画形式をブラウザで読み込めませんでした');
+  clip.load();
  }
  $('clipFile').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
  $('clipFileEmpty').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
