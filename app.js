@@ -39,6 +39,7 @@
       <button id="play" class="transport-play" disabled aria-label="再生">▶</button>
       <button id="frameForward" disabled title="1フレーム進む">▸</button>
       <button id="goEnd" disabled title="OUT位置へ">▶|</button>
+      <button id="loopToggle" class="ve-loop-toggle" type="button" aria-pressed="false" title="IN〜OUTをループ再生">↻</button>
      </div>
      <div class="ve-timecode"><strong id="currentTime">00:00</strong><span>/</span><span id="totalTime">00:00</span></div>
     </div>
@@ -88,6 +89,7 @@
      </div>
     </div>
     <div class="ve-timeline-foot"><span>クリップをクリックして再生位置を移動 · IN / OUT ハンドルをドラッグして範囲を調整</span><span>NON-DESTRUCTIVE TRIM</span></div>
+    <div class="ve-shortcuts"><span><kbd>Space</kbd> 再生 / 停止</span><span><kbd>I</kbd> IN設定</span><span><kbd>O</kbd> OUT設定</span><span><kbd>←</kbd><kbd>→</kbd> 1フレーム移動</span><span><kbd>Shift</kbd> + 矢印 1秒移動</span></div>
    </section>
   </div>
 
@@ -260,6 +262,8 @@
  $('timelineZoom').oninput = applyZoom;
  const track = $('timelineTrack');
  let timelineDrag = null;
+ let loopEnabled = false;
+ const fps = 30;
  function eventPercent(e){
   const rect = track.getBoundingClientRect();
   return Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
@@ -292,7 +296,45 @@
  const stopTimelineDrag = () => { timelineDrag = null; };
  track.addEventListener('pointerup', stopTimelineDrag);
  track.addEventListener('pointercancel', stopTimelineDrag);
- clip.ontimeupdate = syncTime;
+ clip.ontimeupdate = () => {
+  if(loopEnabled && clip.currentTime >= trimEnd() - 0.025){
+   clip.currentTime = trimStart();
+   if(clip.paused) clip.play().catch(()=>{});
+  }
+  syncTime();
+ };
+ $('loopToggle').onclick = () => {
+  loopEnabled = !loopEnabled;
+  $('loopToggle').classList.toggle('is-active',loopEnabled);
+  $('loopToggle').setAttribute('aria-pressed',String(loopEnabled));
+  say(loopEnabled ? 'IN〜OUTのループ再生を有効にしました' : 'ループ再生を解除しました');
+ };
+ document.onkeydown = e => {
+  if(!video || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target && e.target.tagName;
+  if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable) return;
+  if(e.code === 'Space'){
+   e.preventDefault();
+   if(video.paused){ if(video.currentTime < trimStart() || video.currentTime >= trimEnd()) video.currentTime=trimStart(); video.play().catch(()=>{}); }
+   else video.pause();
+  } else if(e.key.toLowerCase() === 'i'){
+   e.preventDefault();
+   $('from').value=Math.min(video.currentTime,Math.max(0,trimEnd()-0.1)).toFixed(1);
+   syncTrim();
+  } else if(e.key.toLowerCase() === 'o'){
+   e.preventDefault();
+   $('to').value=Math.min(duration(),Math.max(trimStart()+0.1,video.currentTime)).toFixed(1);
+   syncTrim();
+  } else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+   e.preventDefault();
+   const step=e.shiftKey?1:1/fps;
+   video.currentTime=Math.max(trimStart(),Math.min(trimEnd(),video.currentTime+(e.key==='ArrowRight'?step:-step)));
+  } else if(e.key === 'Home'){
+   e.preventDefault(); video.currentTime=trimStart();
+  } else if(e.key === 'End'){
+   e.preventDefault(); video.currentTime=Math.max(trimStart(),trimEnd()-1/fps);
+  }
+ };
  clip.onpause = () => { $('play').textContent = '▶'; };
  clip.onplay = () => { $('play').textContent = 'Ⅱ'; };
  $('videoExportNow').onclick = () => {
