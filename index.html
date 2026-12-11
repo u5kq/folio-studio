@@ -11,20 +11,21 @@
 <body>
 <header class="top">
  <a class="brand" href="#" aria-label="folio.STUDIO ホーム"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 6h16l12 12v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 6v12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m15 20 12 7-12 7z" fill="#A9B7A6"/></svg></span><span class="brand-word">folio<span class="brand-dot">.</span><small>CREATIVE STUDIO</small></span></a>
- <nav class="top-nav"><a href="#create">制作をはじめる</a><a href="#recent-work">マイプロジェクト</a></nav>
+ <nav class="top-nav"><a href="#create">制作をはじめる</a><a href="#recent-work">マイプロジェクト</a><a href="#about-studio">folio.STUDIOについて</a></nav>
  <button class="import-btn" onclick="document.getElementById('projectFile').click()"><span>＋</span> プロジェクトを開く</button>
 </header>
 <main id="home" class="home">
  <section class="hero">
   <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> FOLIO. CREATIVE STUDIO</div>
-   <h1>つくる、を<br><em>もっと自由に。</em></h1>
-   <p>アイデアを、思い描いたかたちへ。<br>動画も、デザインも、ここから始めよう。</p>
-   <a class="hero-link" href="#create">スタジオをはじめる <span>↘</span></a>
+   <div class="hero-tag"><span></span> YOUR CREATIVE WORKSPACE</div><h1>映像づくりを、<br><em>もっと自由に。</em></h1>
+   <p>思いついた瞬間から、完成まで。<br>動画編集を中心に、アイデアを形にする制作スタジオ。</p>
+   <div class="hero-actions"><button class="hero-primary" data-type="video">動画編集をはじめる <span>↗</span></button><a class="hero-link" href="#create">ほかの制作ツールを見る <span>↓</span></a></div>
+   <div class="hero-meta"><span>01&nbsp; VIDEO FIRST</span><span>02&nbsp; LOCAL WORKSPACE</span><span>03&nbsp; MADE BY folio.</span></div>
   </div>
   <div class="hero-art" aria-hidden="true"><div class="art-sheet sheet-back"></div><div class="art-sheet sheet-mid"><span>DESIGN<br>YOUR<br>IDEA.</span><i>✳</i></div><div class="art-sheet sheet-front"><div class="art-top">FOLIO. CREATIVE STUDIO</div><div class="art-circle"></div><div class="art-bottom">MAKE<br>IDEAS<br>VISIBLE.</div></div><div class="art-caption">A PLACE TO CREATE <span>01 — 04</span></div></div>
  </section>
  <section id="create" class="create-section">
-  <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>何をつくりますか？</h2></div><p>つくりたいものを選んで、<br>あなたのアイデアを形にしよう。</p></div>
+  <div class="section-heading"><div><div class="eyebrow">CREATE SOMETHING</div><h2>制作をはじめる</h2></div><p>まずは動画編集から。<br>目的に合わせて制作ツールを選べます。</p></div>
   <div class="tool-grid">
    <button class="tool-card video-card" data-type="video"><span class="tool-number">01 / VIDEO</span><span class="tool-icon">▶</span><strong>動画編集</strong><small>動画を読み込み、カットして書き出す。</small><span class="tool-arrow">↗</span></button>
    <button class="tool-card image-card" data-type="image"><span class="tool-number">02 / IMAGE</span><span class="tool-icon">▧</span><strong>画像編集</strong><small>写真やビジュアルを自由に整える。</small><span class="tool-arrow">↗</span></button>
@@ -32,8 +33,9 @@
    <button class="tool-card print-card" data-type="print"><span class="tool-number">04 / PRINT</span><span class="tool-icon">▤</span><strong>印刷物制作</strong><small>A4・A3・カードなどをデザイン。</small><span class="tool-arrow">↗</span></button>
   </div>
  </section>
- <section id="recent-work" class="recent-section"><div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>最近のプロジェクト</h2></div><span class="local-note">この端末に保存された作品</span></div><div id="recent" class="recent"></div></section>
- <footer><a class="footer-brand" href="#">folio<span>.</span> STUDIO</a><span>Make room for ideas.</span><span>© folio.</span></footer>
+ <section id="recent-work" class="recent-section"><div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>マイプロジェクト</h2></div><span class="local-note">このブラウザに保存された作品</span></div><div class="project-tools"><label class="project-search"><span>⌕</span><input id="projectSearch" type="search" placeholder="プロジェクト名で検索" aria-label="プロジェクトを検索"></label><select id="projectFilter" aria-label="プロジェクトの種類"><option value="all">すべての種類</option><option value="video">動画編集</option><option value="design">デザイン</option><option value="image">画像編集</option><option value="print">印刷物制作</option></select></div><div id="recent" class="recent"></div></section>
+ <section id="about-studio" class="about-section"><div><div class="eyebrow">ABOUT folio.STUDIO</div><h2>アイデアに、<br>かたちを与える場所。</h2></div><p>folio.STUDIOは、動画編集を中心に、さまざまな制作をひとつの場所で行うためのクリエイティブスタジオです。作品データは基本的に利用中の端末・ブラウザ内で扱います。</p><div class="about-note"><span>DESIGNED FOR CREATORS</span><span>BY folio.</span></div></section>
+ <footer><a class="footer-brand" href="#">folio<span>.</span> STUDIO</a><span>Make room for ideas.</span><span>Video first. Create freely.</span><span>© folio.</span></footer>
 </main>
 <main id="editor" class="editor hidden">
  <div class="editor-topbar"><button id="back" class="back-btn">← <span>ホーム</span></button><div class="editor-project"><span class="editor-dot"></span><input id="name" value="名称未設定のプロジェクト" aria-label="プロジェクト名"></div><div class="editor-actions"><span id="kind" class="editor-kind">DESIGN STUDIO</span><button id="undo" title="元に戻す">↶</button><button id="redo" title="やり直す">↷</button><button id="save" class="save-btn">保存</button><button id="export" class="primary">書き出す <span>↗</span></button></div></div>
