@@ -1117,3 +1117,14 @@ dialog{border-radius:16px;border-color:#dfe5dc}
 .ve-workspace-footer span{line-height:1.7}
 @media(max-width:1000px){.ve-studio-grid{grid-template-columns:minmax(145px,.65fr) minmax(0,1.8fr);grid-template-rows:minmax(230px,1fr) auto}.ve-media-panel{grid-column:1;grid-row:1 / span 2}.ve-viewer-panel{grid-column:2;grid-row:1}.ve-inspector-panel{grid-column:2;grid-row:2}.ve-inspector-content{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-inspector-divider{display:none}.ve-inspector-section-title{grid-column:1/-1}}
 @media(max-width:700px){.editor .video-workspace{padding:9px;gap:8px}.ve-studio-grid{grid-template-columns:1fr;grid-template-rows:auto auto auto}.ve-media-panel,.ve-viewer-panel,.ve-inspector-panel,.ve-timeline-panel{grid-column:1;grid-row:auto}.ve-media-panel{order:0}.ve-viewer-panel{order:1}.ve-inspector-panel{order:2}.ve-timeline-panel{order:3}.ve-media-empty{padding:13px}.ve-media-loaded{padding:7px}.ve-inspector-content{grid-template-columns:1fr 1fr}.ve-timeline-tools{gap:5px}.ve-timeline-tools input{width:54px}.ve-preview{min-height:145px}.ve-preview video{max-height:32vh}.ve-heading h2{font-size:14px}.ve-head-actions{width:100%;justify-content:space-between}}
+
+
+/* Full-viewport video editing mode (the video workspace lives inside #paper). */
+#editor.video-mode .layout{display:block;min-height:0}
+#editor.video-mode .side.right{display:none!important}
+#editor.video-mode .stage{display:block;min-width:0;min-height:0;height:100%;overflow:auto;background:#202722}
+#editor.video-mode .stage-head,#editor.video-mode .stage-foot{display:none}
+#editor.video-mode .stage-inner{display:block;min-height:100%;padding:0;overflow:visible}
+#editor.video-mode #paper{width:100%;max-width:none;min-height:100%;height:auto;aspect-ratio:auto;overflow:visible;background:#202722;box-shadow:none}
+#editor.video-mode .video-workspace{min-height:100%;align-content:start}
+@media(max-width:700px){#editor.video-mode .stage-inner{padding:0}#editor.video-mode #paper{min-height:100%}}
