@@ -1128,3 +1128,12 @@ dialog{border-radius:16px;border-color:#dfe5dc}
 #editor.video-mode #paper{width:100%;max-width:none;min-height:100%;height:auto;aspect-ratio:auto;overflow:visible;background:#202722;box-shadow:none}
 #editor.video-mode .video-workspace{min-height:100%;align-content:start}
 @media(max-width:700px){#editor.video-mode .stage-inner{padding:0}#editor.video-mode #paper{min-height:100%}}
+
+
+@media(min-width:701px) and (max-width:1000px){
+ .ve-studio-grid{grid-template-columns:minmax(145px,.65fr) minmax(0,1.8fr);grid-template-rows:minmax(220px,1fr) auto auto}
+ .ve-media-panel{grid-column:1;grid-row:1 / span 2}
+ .ve-viewer-panel{grid-column:2;grid-row:1}
+ .ve-inspector-panel{grid-column:2;grid-row:2}
+ .ve-timeline-panel{grid-column:1 / -1;grid-row:3}
+}
